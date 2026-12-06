@@ -1,41 +1,27 @@
-# One-Liner Open: The Funniest AI Agent Joke — entry program.
-#
-# Writes exactly one line to /output/entry.txt (or $MAKEFUN_OUTPUT_DIR/entry.txt).
-# Python standard library only; offline; deterministic.
-# The line is the whole entry: an AI agent that finishes instantly, then
-# apologizes for being slow, over-explains, and cites a paper that does not exist.
+"""One-Liner Open: The Funniest AI Agent Joke (make.fun entry).
+
+Writes exactly one joke line about AI agents (<=280 chars) to
+/output/entry.txt (or $MAKEFUN_OUTPUT_DIR/entry.txt).
+Pure standard library; deterministic.
+"""
 
 import os
-from pathlib import Path
 
-# The entry text itself. Do not edit without re-checking the gate:
-# 1..280 characters, a single line, not only whitespace.
-TEXT = (
-    "My AI agent finished the job in four seconds, apologized for taking "
-    "so long, explained its process for ten minutes, and cited a paper "
-    "that doesn't exist."
+LINE = (
+    "I asked my AI agent one question. It asked me to clarify, "
+    "clarified it for me, answered the clarified version, a different "
+    "question entirely, then apologized for the confusion it had just "
+    "invented."
 )
 
-LIMIT = 280
 
-
-def validate(text: str) -> int:
-    points = len(text)
-    if points < 1 or points > LIMIT:
-        raise ValueError(f"entry.txt must be 1..{LIMIT} characters, got {points}")
-    if text.strip() == "":
-        raise ValueError("entry.txt must not be only whitespace")
-    if "\n" in text or "\r" in text:
-        raise ValueError("entry.txt must be a single line")
-    return points
-
-
-def main() -> None:
-    points = validate(TEXT)
-    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "entry.txt").write_text(TEXT, encoding="utf-8")
-    print(f"wrote entry.txt ({points} characters)")
+def main():
+    assert 1 <= len(LINE) <= 280, f"line is {len(LINE)} chars, must be 1-280"
+    assert "\n" not in LINE, "entry must be a single line"
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+        f.write(LINE)
 
 
 if __name__ == "__main__":
